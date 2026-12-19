@@ -131,7 +131,7 @@ function noApi(){if(!API||API.indexOf("GANTI")>=0){toast("Alamat server belum di
 async function ambilCuaca(){if(noApi())return;busy="cuaca";render();
 try{var r=await fetch(API+"/api/cuaca?lokasi="+encodeURIComponent(S.lok));var c=await r.json();if(!r.ok||c.error)throw new Error(c.error||"gagal");c.at=Date.now();S.cuaca=c;save()}catch(e){toast(e.message&&e.message!=="gagal"&&e.message!=="Failed to fetch"?e.message:"Cuaca belum bisa diambil, coba lagi")}busy="";render()}
 async function kirim(teks){if(noApi())return;chat.push({r:"user",c:teks},{r:"assistant",c:""});busy="chat";render();var bub=chat[chat.length-1];
-try{var r=await fetch(API+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:teks,session_id:S.sid||null})});
+try{var r=await fetch(API+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:teks,session_id:S.sid||null,history:chat.slice(0,-2).slice(-10).map(function(m){return{r:m.r,c:m.c}})})});
 if(!r.ok||!r.body)throw 0;var rd=r.body.getReader(),dec=new TextDecoder(),buf="";
 for(;;){var x=await rd.read();if(x.done)break;buf+=dec.decode(x.value,{stream:true});var parts=buf.split("\n\n");buf=parts.pop();
 parts.forEach(function(p){if(p.indexOf("data: ")!==0)return;var j;try{j=JSON.parse(p.slice(6))}catch(e){return}
