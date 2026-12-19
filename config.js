@@ -1,1 +1,1 @@
-window.PETANIKU_API = "https://ALAMAT-WORKER-ANDA.workers.dev";
+https://petaniku-api.nandicahyana18.workers.dev
